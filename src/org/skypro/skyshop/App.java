@@ -6,8 +6,7 @@ import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.SimpleProduct;
 
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 public class App {
     public void main(){
@@ -42,9 +41,10 @@ public class App {
         engine.add(new Article("3", "description, description"));
         engine.add(new Article("4", "Описания"));
 
-        List<Searchable> searchables = engine.search("description");
+        Map<String, ArrayList<Searchable>> searchables = engine.search("description");
 
-        for (Searchable item: searchables)
-            IO.println(item.getStringRepresentation());
+        for (List<Searchable> list: searchables.values())
+            for (Searchable item: list)
+                IO.println(item.getStringRepresentation());
     }
 }

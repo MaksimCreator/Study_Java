@@ -5,21 +5,29 @@ import java.util.*;
 import org.skypro.skyshop.product.Product;
 
 public class ProductBasket {
-    private List<Product> products = new LinkedList<>();
+    private Map<String,LinkedList<Product>> products = new HashMap<>();
 
     public ProductBasket add(Product product) {
-        if(product == null)
+        if (product == null) {
             throw new IllegalArgumentException();
+        }
 
-        products.add(product);
+        if (products.containsKey(product.Name) == false){
+            products.put(product.Name, new LinkedList<>());
+        }
+
+        products.get(product.Name).add(product);
         return this;
     }
 
     public int getCost(){
         int cost = 0;
 
-        for(Product product: products)
-            cost += product.Price;
+        for(LinkedList<Product> list: products.values()) {
+            for (Product product : list) {
+                cost += product.Price;
+            }
+        }
 
         return cost;
     }
@@ -32,11 +40,14 @@ public class ProductBasket {
             return;
         }
 
-        for(Product product: products){
-            if(product.isSpecial())
-                countSpecialProduct += 1;
+        for(LinkedList<Product> list: products.values()) {
+            for (Product product : list) {
+                if (product.isSpecial()) {
+                    countSpecialProduct += 1;
+                }
 
-            IO.println(product.toString());
+                IO.println(product.toString());
+            }
         }
 
         IO.print("Итого: ");
@@ -46,9 +57,12 @@ public class ProductBasket {
     }
 
     public boolean checkProductForName(String name){
-        for(Product product: products){
-            if(Objects.equals(product.Name,name))
-                return true;
+        for(LinkedList<Product> list: products.values()){
+            for(Product product: list){
+                if(Objects.equals(product.Name,name)) {
+                    return true;
+                }
+            }
         }
 
         return false;
@@ -56,20 +70,23 @@ public class ProductBasket {
 
     public List<Product> deleteProductToName(String name){
         List<Product> removedProducts = new LinkedList<>();
-        Iterator<Product> iterator = products.iterator();
         Product product;
 
-        while(iterator.hasNext()){
-            product = iterator.next();
+        for(LinkedList<Product> list: products.values()) {
+            Iterator<Product> iterator = list.iterator();
 
-            if(product.Name.equals(name)){
-                iterator.remove();
-                removedProducts.add(product);
+            while (iterator.hasNext()) {
+                product = iterator.next();
+
+                if (product.Name.equals(name)) {
+                    iterator.remove();
+                    removedProducts.add(product);
+                }
             }
         }
 
         return  removedProducts;
     }
 
-    public void clear() { products = new LinkedList<>(); }
+    public void clear() { products.clear(); }
 }

@@ -2,8 +2,7 @@ package org.skypro.skyshop;
 
 import org.skypro.skyshop.Interface.Searchable;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class SearchEngine {
     private final List<Searchable> searchables = new ArrayList<>();
@@ -12,12 +11,23 @@ public class SearchEngine {
         searchables.add(searchable);
     }
 
-    public List<Searchable> search(String text){
-        List<Searchable> other = new ArrayList<>();
+    public Map<String, ArrayList<Searchable>> search(String text){
+        Map<String, ArrayList<Searchable>> other = new TreeMap<>();
 
         for(Searchable item: searchables){
-            if(item != null && item.searchTerm().contains(text))
-                other.add(item);
+            if(item == null){
+                continue;
+            }
+
+            String name = item.searchTerm();
+            if(name.contains(text)) {
+                if(other.containsKey(name) == false){
+                    other.put(name, new ArrayList<Searchable>());
+                }
+
+                ArrayList<Searchable> list = other.get(name);
+                list.add(item);
+            }
         }
 
         return other;
@@ -27,23 +37,25 @@ public class SearchEngine {
         if(text == null || text.isBlank())
             throw new IllegalArgumentException();
 
-        List<Searchable> coincidences = this.search(text);
+        Map<String,ArrayList<Searchable>> coincidences = this.search(text);
         Searchable bestSearchable = null;
 
         int maxCount = -1;
 
-        for (Searchable item: coincidences) {
-            int count = 0;
-            String term = item.searchTerm();
+        for (ArrayList<Searchable> list: coincidences.values()){
+            for (Searchable item: list) {
+                int count = 0;
+                String term = item.searchTerm();
 
-            for (int i = 0; i <= term.length() - text.length(); i++) {
-                if (term.startsWith(text, i))
-                    count++;
-            }
+                for (int i = 0; i <= term.length() - text.length(); i++) {
+                    if (term.startsWith(text, i))
+                        count++;
+                }
 
-            if (count > maxCount) {
-                maxCount = count;
-                bestSearchable = item;
+                if (count > maxCount) {
+                    maxCount = count;
+                    bestSearchable = item;
+                }
             }
         }
 

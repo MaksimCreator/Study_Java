@@ -10,41 +10,40 @@ import java.util.*;
 
 public class App {
     public void main(){
-        FixPriceProduct product = new FixPriceProduct("product");
-        SimpleProduct product1 = new SimpleProduct("product1",10);
-        DiscountedProduct product2 = new DiscountedProduct("product2",100,20);
-
-        ProductBasket basket = new ProductBasket().add(product).add(product1).add(product2);
-        IO.println();
-        IO.println(basket.deleteProductToName("product").getFirst().getStringRepresentation());
-        IO.println();
-        basket.allPrint();
-        IO.println();
-
-        if(basket.deleteProductToName("product").isEmpty())
-            IO.println("Список пуст");
-
-        IO.println();
-        basket.allPrint();
-
-
-
-
-        IO.println("______________________________________________________________");
-
-
 
         SearchEngine engine = new SearchEngine();
 
-        engine.add(new Article("1", "description"));
-        engine.add(new Article("2", " d d d"));
         engine.add(new Article("3", "description, description"));
+        engine.add(new Article("2", " d d d"));
+        engine.add(new Article("1", "description"));
+
+        Set<Searchable> searchables = engine.search("description");
+
+        for (Searchable item: searchables)
+            IO.println(item.getStringRepresentation());
+
+        IO.println();
+
         engine.add(new Article("4", "Описания"));
+        engine.add(new Article("1", "description"));
+        engine.add(new Article("10", "description"));
+        engine.add(new Article("11", "description"));
 
-        Map<String, ArrayList<Searchable>> searchables = engine.search("description");
+        searchables = engine.search("description");
 
-        for (List<Searchable> list: searchables.values())
-            for (Searchable item: list)
-                IO.println(item.getStringRepresentation());
+        for (Searchable item: searchables)
+            IO.println(item.getStringRepresentation());
+
+        IO.println();
+
+        engine.add(new Article("100", "Описания"));
+        engine.add(new Article("103", "description"));
+        engine.add(new Article("101", "description"));
+        engine.add(new Article("102", "description"));
+
+        searchables = engine.search("description");
+
+        for (Searchable item: searchables)
+            IO.println(item.getStringRepresentation());
     }
 }

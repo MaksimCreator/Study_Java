@@ -3,25 +3,37 @@ package org.skypro.skyshop.product;
 import org.skypro.skyshop.Interface.Searchable;
 
 public abstract class Product implements Searchable {
-    public final String Name;
-    public final int Price;
+    private final String name;
+
+    public abstract int getPrice();
+
+    public String getName() { return name; }
+
+    public String searchTerm(){ return name; }
+
+    public String getContent(){ return "PRODUCT"; }
 
     public Product(String name){
-        if(name == null || name.isBlank())
+        if(name == null || name.isBlank()) {
             throw new IllegalArgumentException();
+        }
 
-        Name = name;
-        Price = getPrice();
+        this.name = name;
     }
-
-    protected abstract int getPrice();
 
     public abstract boolean isSpecial();
 
     @Override
+    public boolean equals(Object name) {
+        if(name instanceof String == false)
+        throw new IllegalArgumentException();
+
+        return this.name.equals((name));
+    }
+
+    @Override
+    public int hashCode() { return name.hashCode(); }
+
+    @Override
     public abstract String toString();
-
-    public String searchTerm(){ return Name; }
-
-    public String getContent(){ return "PRODUCT"; }
 }

@@ -15,11 +15,11 @@ public class DiscountedProduct extends Product{
     }
 
     @Override
-    protected int getPrice() { return (int)(price - price / 100 * sale); }
+    public int getPrice() { return (int)(price - price / 100 * sale); }
 
     @Override
     public boolean isSpecial() { return true; }
 
     @Override
-    public String toString() { return Name + ": " + Price + " (" + sale + "%)"; }
+    public String toString() { return getName() + ": " + getPrice() + " (" + sale + "%)"; }
 }

@@ -12,11 +12,11 @@ public class SimpleProduct extends Product {
     }
 
     @Override
-    protected int getPrice() { return price; }
+    public int getPrice() { return price; }
 
     @Override
     public boolean isSpecial() { return false; }
 
     @Override
-    public String toString() { return Name + ": " + Price; }
+    public String toString() { return getName() + ": " + getPrice(); }
 }

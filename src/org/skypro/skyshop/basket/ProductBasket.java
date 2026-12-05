@@ -5,18 +5,20 @@ import java.util.*;
 import org.skypro.skyshop.product.Product;
 
 public class ProductBasket {
-    private Map<String,LinkedList<Product>> products = new HashMap<>();
+    private final Map<String,LinkedList<Product>> products = new HashMap<>();
 
     public ProductBasket add(Product product) {
         if (product == null) {
             throw new IllegalArgumentException();
         }
 
-        if (products.containsKey(product.Name) == false){
-            products.put(product.Name, new LinkedList<>());
+        if (products.containsKey(product.getName()) == false){
+            products.put(product.getName(), new LinkedList<>());
         }
 
-        products.get(product.Name).add(product);
+        List list = products.get(product.getName());
+        list.add(product);
+
         return this;
     }
 
@@ -25,14 +27,14 @@ public class ProductBasket {
 
         for(LinkedList<Product> list: products.values()) {
             for (Product product : list) {
-                cost += product.Price;
+                cost += product.getPrice();
             }
         }
 
         return cost;
     }
 
-    public void allPrint(){
+    public void allPrint(){         // Нарущения SRP класс зависить от разных акторов
         int countSpecialProduct = 0;
 
         if(products.isEmpty()){
@@ -59,7 +61,7 @@ public class ProductBasket {
     public boolean checkProductForName(String name){
         for(LinkedList<Product> list: products.values()){
             for(Product product: list){
-                if(Objects.equals(product.Name,name)) {
+                if(Objects.equals(product.getName(),name)) {
                     return true;
                 }
             }
@@ -75,17 +77,18 @@ public class ProductBasket {
         for(LinkedList<Product> list: products.values()) {
             Iterator<Product> iterator = list.iterator();
 
+
             while (iterator.hasNext()) {
                 product = iterator.next();
 
-                if (product.Name.equals(name)) {
+                if (product.getName().equals(name)) {
                     iterator.remove();
                     removedProducts.add(product);
                 }
             }
         }
 
-        return  removedProducts;
+        return removedProducts;
     }
 
     public void clear() { products.clear(); }

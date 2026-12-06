@@ -3,6 +3,7 @@ package org.skypro.skyshop;
 import org.skypro.skyshop.Interface.Searchable;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
     private final Set<Searchable> searchables = new HashSet<>();
@@ -15,16 +16,9 @@ public class SearchEngine {
     }
 
     public Set<Searchable> search(String text){
-        Set<Searchable> other = new TreeSet(new SetComparatorInverse());
-
-        for(Searchable item: searchables){
-            String name = item.searchTerm();
-            if(name.contains(text)) {
-                other.add(item);
-            }
-        }
-
-        return other;
+        return searchables.stream()
+                .filter(searchable -> searchable.searchTerm().contains(text))
+                .collect(Collectors.toCollection(() -> new TreeSet<Searchable>(new SetComparatorInverse())));
     }
 
     public Searchable findBestAccordanceText(String text) {

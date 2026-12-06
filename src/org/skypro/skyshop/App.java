@@ -4,12 +4,31 @@ import org.skypro.skyshop.Interface.Searchable;
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
 import java.util.*;
 
 public class App {
-    public void main(){
+    public void main(String[] args){
+        Product product1 = new DiscountedProduct("product1",100,10);
+        Product product2 = new FixPriceProduct("product2");
+        Product product3 = new SimpleProduct("product3",150);
+        Product product4 = new SimpleProduct("product4",125);
+        Product product5 = new DiscountedProduct("product5",350,10);
+
+        ProductBasket basket = new ProductBasket();
+        basket.add(product1).add(product2).add(product3).add(product4).add(product5);
+
+        basket.allPrint();
+        IO.println();
+        IO.println("cost: " + basket.getCost());
+        IO.println();
+        IO.println(basket.checkProductForName("product2"));
+        IO.println();
+        IO.println(basket.deleteProductToName("product2").getFirst().toString());
+
+        IO.println("______________________________________________");
 
         SearchEngine engine = new SearchEngine();
 

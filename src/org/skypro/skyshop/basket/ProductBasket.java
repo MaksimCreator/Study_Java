@@ -23,34 +23,26 @@ public class ProductBasket {
     }
 
     public int getCost(){
-        int cost = 0;
-
-        for(LinkedList<Product> list: products.values()) {
-            for (Product product : list) {
-                cost += product.getPrice();
-            }
-        }
-
-        return cost;
+        return products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
     }
 
-    public void allPrint(){         // Нарущения SRP класс зависить от разных акторов
-        int countSpecialProduct = 0;
-
+    public void allPrint(){
         if(products.isEmpty()){
             IO.println("в корзине пусто");
             return;
         }
 
-        for(LinkedList<Product> list: products.values()) {
-            for (Product product : list) {
-                if (product.isSpecial()) {
-                    countSpecialProduct += 1;
-                }
-
-                IO.println(product.toString());
-            }
-        }
+        int countSpecialProduct = products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .peek(product -> IO.println(product.toString()))
+                .filter(Product::isSpecial)
+                .mapToInt( product -> 1)
+                .sum();
 
         IO.print("Итого: ");
         IO.println(getCost());
@@ -59,34 +51,27 @@ public class ProductBasket {
     }
 
     public boolean checkProductForName(String name){
-        for(LinkedList<Product> list: products.values()){
-            for(Product product: list){
-                if(Objects.equals(product.getName(),name)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .anyMatch(product -> Objects.equals(product.getName(),name));
     }
 
     public List<Product> deleteProductToName(String name){
         List<Product> removedProducts = new LinkedList<>();
-        Product product;
 
-        for(LinkedList<Product> list: products.values()) {
-            Iterator<Product> iterator = list.iterator();
+        products.values()
+                .stream()
+                .map(LinkedList::iterator)
+                .filter(Iterator::hasNext)
+                .forEach((iterator) -> {
+                    Product product = iterator.next();
 
-
-            while (iterator.hasNext()) {
-                product = iterator.next();
-
-                if (product.getName().equals(name)) {
-                    iterator.remove();
-                    removedProducts.add(product);
-                }
-            }
-        }
+                    if(product.getName().equals(name)){
+                        iterator.remove();
+                        removedProducts.add(product);
+                    }
+                });
 
         return removedProducts;
     }
